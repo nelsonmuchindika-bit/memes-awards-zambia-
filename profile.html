@@ -1,0 +1,66 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080808">
+<title>Nominee Profile | MEMES AWARDS ZAMBIA</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080808;color:#fffaf0;font-family:Arial,sans-serif;line-height:1.6}
+header{padding:18px 20px;border-bottom:1px solid #d6ad5544}
+.brand{color:#f3d68c;font-weight:900;letter-spacing:2px;text-decoration:none}
+main{max-width:850px;margin:55px auto;padding:20px}
+.gold{color:#f3d68c}
+.eyebrow{color:#d6ad55;letter-spacing:3px;font-size:12px;font-weight:bold}
+.profile{border:1px solid #d6ad5555;background:#14120e;border-radius:12px;padding:30px;text-align:center}
+.photo{width:190px;height:190px;border:2px dashed #d6ad55;border-radius:50%;margin:20px auto;background:#252017;display:grid;place-items:center;color:#d6ad55;font-size:50px}
+h1{font-size:36px;margin:10px 0}
+p{color:#c6beae}
+.category{display:inline-block;border:1px solid #d6ad55;padding:7px 14px;border-radius:20px;color:#f3d68c;font-size:13px}
+.buttons{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:25px 0}
+button{border:0;border-radius:5px;padding:13px 22px;font-weight:bold;cursor:pointer}
+.vote{background:linear-gradient(135deg,#f3d68c,#b98734);color:#100d07}
+.share{background:transparent;border:1px solid #d6ad55;color:#f3d68c}
+.social{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;margin:20px}
+.social a{color:#f3d68c}
+.note{font-size:12px;color:#938b7d;margin-top:25px}
+footer{text-align:center;color:#938b7d;padding:25px;font-size:12px}
+</style>
+</head>
+<body>
+<header><a class="brand" href="index.html">✦ MEMES AWARDS ZAMBIA</a></header>
+<main>
+<div class="profile">
+<div class="eyebrow">OFFICIAL NOMINEE PROFILE</div>
+<div class="photo">✦</div>
+<h1 class="gold">Nominee Name</h1>
+<div class="category">Meme of the Year</div>
+<h3>About the Nominee</h3>
+<p>Nominee biography will be added here. Check back soon to learn more about this creator.</p>
+<h3 class="gold">Follow the Nominee</h3>
+<div class="social">
+<a href="#" target="_blank">TikTok</a>
+<a href="#" target="_blank">Facebook</a>
+<a href="#" target="_blank">Instagram</a>
+<a href="#" target="_blank">YouTube</a>
+</div>
+<div class="buttons">
+<button class="vote" onclick="alert('Voting will open when the official voting period begins.')">VOTE NOW</button>
+<button class="share" onclick="shareProfile()">SHARE PROFILE</button>
+</div>
+<p class="note">Official voting instructions will be announced when voting opens.</p>
+</div>
+</main>
+<footer>© 2026 MEMES AWARDS ZAMBIA</footer>
+<script>
+function shareProfile(){
+ const details={title:"MEMES AWARDS ZAMBIA - Nominee",text:"Check out this nominee profile!",url:window.location.href};
+ if(navigator.share){navigator.share(details).catch(()=>{});}
+ else if(navigator.clipboard){navigator.clipboard.writeText(window.location.href).then(()=>alert("Profile link copied!")).catch(()=>alert("Copy this page link from your browser."));}
+ else{alert("Copy this page link from your browser.");}
+}
+</script>
+</body>
+</html>
