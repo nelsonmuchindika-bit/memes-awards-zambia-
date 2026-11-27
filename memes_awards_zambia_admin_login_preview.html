@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MEMES AWARDS ZAMBIA — Secure Admin Login Preview</title>
+<style>
+:root{--gold:#e9b943;--gold2:#ffdf82;--bg:#070705;--panel:#13120e;--line:#57431b;--muted:#bdb39a}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 10%,#30230b 0,transparent 42%),#070705;color:#f8f1df;font:15px Arial,sans-serif;display:grid;place-items:center;padding:22px}
+.shell{width:min(100%,460px)}.brand{text-align:center;margin-bottom:25px}.crest{font-size:54px;filter:drop-shadow(0 0 15px #b47a12)}.brand h1{font-size:25px;line-height:1.1;color:var(--gold2);letter-spacing:2px;margin:9px 0}.brand p{color:var(--muted);font-size:12px;letter-spacing:2px}
+.card{background:linear-gradient(145deg,#19160e,#0d0c09);border:1px solid #87651f;border-radius:18px;padding:27px;box-shadow:0 18px 60px #0009}.eyebrow{color:var(--gold);font-size:11px;letter-spacing:2px;font-weight:bold}.card h2{font-size:22px;margin:9px 0 7px}.intro{color:var(--muted);line-height:1.5;font-size:13px;margin:0 0 22px}.field{margin:15px 0}.field label{display:block;font-size:12px;color:#e0d2af;margin-bottom:7px}.field input{width:100%;padding:13px;background:#080806;border:1px solid #55431f;border-radius:8px;color:#fff;font-size:15px}.field input:focus{outline:1px solid var(--gold)}.row{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:12px;color:var(--muted);margin:12px 0 18px}.row a,.foot a{color:var(--gold2);text-decoration:none}.check{display:flex;align-items:center;gap:7px}.btn{width:100%;padding:14px;border:0;border-radius:8px;background:linear-gradient(110deg,#b77a0c,#ffe27a,#c18a17);font-weight:900;color:#171105;font-size:14px;cursor:pointer}.divider{display:flex;align-items:center;gap:12px;color:#82775f;font-size:11px;margin:22px 0}.divider:before,.divider:after{content:"";height:1px;background:#443719;flex:1}.security{border:1px solid #453719;background:#0c0b08;border-radius:10px;padding:13px;color:#cfc19e;font-size:12px;line-height:1.55}.security b{color:var(--gold2)}.foot{text-align:center;color:#8f846d;font-size:11px;margin-top:18px;line-height:1.6}.step{display:none}.step.active{display:block}.back{background:none;border:0;color:var(--gold2);padding:12px 0 0;cursor:pointer}.msg{font-size:12px;color:#f1cb75;min-height:18px;margin:10px 0}.badge{display:inline-block;border:1px solid #70551f;color:#f2d27a;border-radius:30px;padding:5px 9px;font-size:10px}
+@media(max-width:480px){.card{padding:21px}.brand h1{font-size:22px}}
+</style></head><body><main class="shell">
+<div class="brand"><div class="crest">🏆</div><h1>MEMES AWARDS<br>ZAMBIA</h1><p>OFFICIAL ADMINISTRATION PORTAL</p></div>
+<div class="card">
+<div class="step active" id="login">
+<div class="eyebrow">RESTRICTED ACCESS <span class="badge">MAX 3 ADMINS</span></div><h2>Administrator Login</h2><p class="intro">Sign in with your authorised administrator account to manage the awards.</p>
+<form id="loginForm"><div class="field"><label for="email">Administrator email</label><input id="email" type="email" autocomplete="username" placeholder="Enter your admin email" required></div><div class="field"><label for="password">Password</label><input id="password" type="password" autocomplete="current-password" placeholder="Enter your password" required></div>
+<div class="row"><label class="check"><input type="checkbox" id="showPass"> Show password</label><a href="#" id="forgot">Forgot password?</a></div><button class="btn" type="submit">SECURE SIGN IN</button><div class="msg" id="loginMsg"></div></form>
+<div class="divider">SECURITY NOTICE</div><div class="security">🔒 <b>Private administrator access only.</b><br>There is no public admin registration. New administrator accounts can only be created using a private, one-time invitation link issued by an authorised administrator.</div>
+</div>
+<div class="step" id="reset"><div class="eyebrow">ACCOUNT RECOVERY</div><h2>Reset your password</h2><p class="intro">Enter the email address linked to your administrator account. In the live system, a secure reset link will be sent if the account is eligible.</p><div class="field"><label>Email address</label><input type="email" id="resetEmail" placeholder="Administrator email"></div><button class="btn" id="resetBtn">REQUEST RESET LINK</button><div class="msg" id="resetMsg"></div><button class="back" onclick="showStep('login')">← Back to login</button></div>
+<div class="step" id="invite"><div class="eyebrow">PRIVATE ACCOUNT SETUP</div><h2>Administrator invitation</h2><p class="intro">Administrator accounts are created only through private invitations. Each invitation should be unique, single-use and expire automatically.</p><div class="security">✓ Maximum three administrator accounts<br>✓ Equal permissions for all three<br>✓ Strong password required<br>✓ Multi-factor authentication required<br>✓ Invitation activity recorded in the audit log</div><p class="msg">Invitation registration is not publicly available in this preview.</p></div>
+</div>
+<div class="foot">MEMES AWARDS ZAMBIA • ADMIN ACCESS<br>This is a design prototype. No credentials are collected or verified.<br><a href="#" onclick="showStep('invite');return false">View invitation process</a></div>
+</main>
+<script>
+function showStep(id){document.querySelectorAll('.step').forEach(s=>s.classList.toggle('active',s.id===id))}
+document.getElementById('showPass').addEventListener('change',e=>document.getElementById('password').type=e.target.checked?'text':'password');
+document.getElementById('forgot').addEventListener('click',e=>{e.preventDefault();showStep('reset')});
+document.getElementById('loginForm').addEventListener('submit',e=>{e.preventDefault();document.getElementById('loginMsg').textContent='Demo only: sign-in is not connected to a real authentication service.'});
+document.getElementById('resetBtn').addEventListener('click',()=>{document.getElementById('resetMsg').textContent='Demo only: password reset email is not sent from this preview.'});
+</script></body></html>

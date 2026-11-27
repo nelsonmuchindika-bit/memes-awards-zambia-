@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MEMES AWARDS ZAMBIA | Website Preview</title>
+<style>
+:root{--gold:#f5c342;--gold2:#ffdf78;--black:#050505;--panel:#11100c;--muted:#c9c0a8}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#050505;color:#fff;font-family:Arial,Helvetica,sans-serif}
+header{position:sticky;top:0;z-index:5;background:rgba(4,4,4,.96);border-bottom:1px solid #9c741d;display:flex;align-items:center;justify-content:space-between;padding:13px 5%;gap:20px}
+.brand{display:flex;align-items:center;gap:12px;color:var(--gold);font-weight:900;letter-spacing:1px;font-size:19px}.brand-mark{font-size:32px}
+nav{display:flex;gap:22px;flex-wrap:wrap}nav a{color:#f6e7bc;text-decoration:none;font-size:13px;font-weight:bold}nav a:hover{color:var(--gold)}
+.pill,.btn{border:1px solid var(--gold);border-radius:30px;padding:12px 19px;font-weight:800;cursor:pointer;text-decoration:none;display:inline-block}
+.pill,.btn.gold{background:linear-gradient(120deg,#b77a0c,#ffe27a,#c18a17);color:#100d05}.btn.outline{color:var(--gold);background:#080808}
+.hero{min-height:475px;padding:65px 6%;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:30px;background:radial-gradient(ellipse at 18% 55%,#61400d 0,transparent 37%),radial-gradient(ellipse at 80% 25%,#332306 0,transparent 35%),linear-gradient(120deg,#080705,#171107 55%,#050505);border-bottom:2px solid #8d6416;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;inset:auto -5% -95px;height:170px;background:linear-gradient(transparent,#9d6b16 45%,transparent 47%);opacity:.35;transform:skewY(-5deg)}
+.kicker{color:var(--gold2);letter-spacing:4px;font-size:12px;font-weight:bold}.hero h1{font-size:clamp(42px,6vw,76px);line-height:.98;margin:15px 0;color:#ffd45c;text-shadow:0 3px 18px #9b6500;letter-spacing:-2px}.hero p{color:#eee0bd;line-height:1.6;max-width:540px}.hero-art{text-align:center;position:relative}.trophy{font-size:clamp(130px,20vw,235px);filter:drop-shadow(0 0 25px #c58a20)}.laurel{color:#dcae3d;font-size:34px;letter-spacing:8px}.flag{font-size:14px;color:#d8bd77;margin-top:8px}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}
+.countdown{display:flex;gap:10px;margin-top:26px}.countdown div{border:1px solid #9b741d;background:#0b0a07;border-radius:10px;padding:10px 14px;text-align:center;min-width:68px}.countdown b{display:block;color:var(--gold);font-size:22px}.countdown small{color:#d7c9a6}
+section{padding:48px 5%}.section-title{text-align:center;color:var(--gold);font-size:28px;margin:0 0 10px}.sub{text-align:center;color:var(--muted);margin:0 auto 28px;max-width:650px;line-height:1.5}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.category{background:linear-gradient(145deg,#17140c,#080808);border:1px solid #a77a20;border-radius:15px;padding:22px 16px;text-align:center;box-shadow:0 0 14px #6c4a1222}.cat-icon{font-size:34px}.category h3{color:#f5cf63;font-size:16px;min-height:38px}.category p{font-size:12px;color:#bfb49b}.category button{width:100%;margin-top:10px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:28px}.stat{border:1px solid #9d741e;border-radius:12px;padding:20px;text-align:center;background:#0d0b07}.stat strong{display:block;color:var(--gold);font-size:23px}.stat span{color:#d6c8a6;font-size:13px}
+#nominees{background:#0a0907;border-top:1px solid #392a0c;border-bottom:1px solid #392a0c}.nominee-list{display:none;margin-top:24px}.nominee-list.active{display:block}.nominee-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.nominee{border:1px solid #80601c;background:#111;border-radius:12px;padding:15px;text-align:center}.avatar{height:95px;border-radius:8px;background:linear-gradient(135deg,#48330e,#17130a);display:grid;place-items:center;font-size:38px;color:#f3c84f}.nominee h4{margin:10px 0 5px;color:#f4d16d}.nominee small{color:#b9ad91}.note{color:#d0c3a2;font-size:13px;text-align:center;margin-top:18px}
+footer{text-align:center;padding:32px 15px;color:#d7bd78}footer strong{font-size:22px;color:var(--gold)}.social{margin-top:14px;letter-spacing:12px;font-size:22px}
+@media(max-width:800px){header{align-items:flex-start;flex-direction:column}nav{gap:13px}.hero{grid-template-columns:1fr;text-align:center;padding:48px 6%}.hero p{margin:auto}.actions,.countdown{justify-content:center}.grid{grid-template-columns:repeat(2,1fr)}.nominee-grid{grid-template-columns:repeat(2,1fr)}.stats{grid-template-columns:1fr}}
+@media(max-width:440px){.grid{grid-template-columns:1fr 1fr;gap:9px}.category{padding:15px 9px}.category h3{font-size:13px}.pill{padding:9px 12px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand"><span class="brand-mark">🏆</span><span>MEMES AWARDS<br>ZAMBIA</span></div>
+ <nav><a href="#home">HOME</a><a href="#categories">CATEGORIES</a><a href="#nominees">NOMINEES</a><a href="#results">RESULTS</a><a href="#about">ABOUT</a><a href="#contact">CONTACT</a></nav>
+ <a class="pill" href="#categories">★ Explore Awards</a>
+</header>
+<main id="home">
+ <section class="hero">
+  <div>
+   <div class="kicker">🇿🇲 ZAMBIA'S CELEBRATION OF CREATIVITY</div>
+   <h1>MEMES AWARDS<br>ZAMBIA</h1>
+   <div class="laurel">✦ ━━━━━ ★ ━━━━━ ✦</div>
+   <p>Celebrating talent, creativity and entertainment in Zambia. Discover the nominees, support your favourites and be part of the celebration.</p>
+   <div class="actions"><a class="btn gold" href="#categories">Explore Categories</a><a class="btn outline" href="#nominees">Meet the Nominees</a></div>
+   <div class="countdown"><div><b>7</b><small>Voting days</small></div><div><b>20</b><small>Nominees / category</small></div><div><b>9</b><small>Categories</small></div></div>
+  </div>
+  <div class="hero-art"><div class="trophy">🏆</div><div class="laurel">✧ ✧ ✧ ✧ ✧</div><h2 style="color:#ffdc76;letter-spacing:3px">THE GOLDEN CELEBRATION</h2><div class="flag">PROUDLY ZAMBIAN • ONE NATION • MANY TALENTS</div></div>
+ </section>
+ <section id="categories">
+  <h2 class="section-title">OUR AWARD CATEGORIES</h2>
+  <p class="sub">Explore all nine categories. Each category will feature 20 nominees, each with a personal profile page.</p>
+  <div class="grid" id="categoryGrid"></div>
+  <div class="stats"><div class="stat"><strong>180</strong><span>Nominee places across 9 categories</span></div><div class="stat"><strong>20</strong><span>Nominees in every category</span></div><div class="stat"><strong>7 DAYS</strong><span>Voting period</span></div></div>
+ </section>
+ <section id="nominees">
+  <h2 class="section-title">MEET THE NOMINEES</h2>
+  <p class="sub">Choose a category above to preview its nominee profile cards. Names and photos will be added when the official nominees are confirmed.</p>
+  <div id="nomineeContent"><p class="note">Select “View 20 Nominees” on any category to preview the layout.</p></div>
+ </section>
+ <section id="about">
+  <h2 class="section-title">TOGETHER WE CELEBRATE TALENT</h2>
+  <p class="sub">A platform to recognise the creativity, humour and influence of Zambian talent.</p>
+ </section>
+</main>
+<footer id="contact"><strong>MEMES AWARDS ZAMBIA</strong><div class="social">♪　f　▶　◎　𝕏</div><p>Celebrating Zambia's finest. 🇿🇲</p><small>Website design preview • Voting and verification are not active in this demo.</small></footer>
+<script>
+const categories=[
+["😂","Meme of the Year"],["🎭","Meme Creator of the Year"],["🤣","Reactor of the Year"],
+["✨","Female Memer of the Year"],["🔥","Male Memer of the Year"],["🌟","Best Upcoming Female Memer"],
+["🚀","Best Upcoming Male Memer"],["💬","Best Motivational Quotes of the Year"],["🖤","Best Dark Humor Memes of the Year"]
+];
+const grid=document.getElementById('categoryGrid');
+categories.forEach((c,i)=>{const el=document.createElement('article');el.className='category';el.innerHTML=`<div class="cat-icon">${c[0]}</div><h3>${c[1]}</h3><p>20 nominee places</p><button class="btn gold" onclick="showNominees(${i})">View 20 Nominees</button>`;grid.appendChild(el)});
+function showNominees(index){
+ const c=categories[index];let cards='';
+ for(let n=1;n<=20;n++){cards+=`<div class="nominee"><div class="avatar">★</div><h4>Nominee ${String(n).padStart(2,'0')}</h4><small>${c[1]}</small><p><button class="btn outline" onclick="alert('Nominee profiles will be added when official nominee details are supplied.')">View Profile</button></p></div>`}
+ document.getElementById('nomineeContent').innerHTML=`<h3 style="text-align:center;color:#f5cf63">${c[1]} — 20 NOMINEES</h3><div class="nominee-grid">${cards}</div><p class="note">Demo placeholders only. No real votes are collected by this preview.</p>`;
+ document.getElementById('nominees').scrollIntoView({behavior:'smooth'});
+}
+</script>
+</body></html>

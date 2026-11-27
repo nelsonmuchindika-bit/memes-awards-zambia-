@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#160d27">
+<title>MEME AWARDS Zambia — Vote for the funniest</title>
+<style>
+:root{--bg:#160d27;--panel:#241638;--purple:#6d35d4;--pink:#ff4fa3;--yellow:#ffe34d;--cyan:#46e0df;--white:#fff;--muted:#c8bad9}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+a{color:inherit;text-decoration:none}button,input{font:inherit}.wrap{width:min(1120px,92%);margin:auto}
+header{position:sticky;top:0;z-index:5;background:#160d27ed;border-bottom:1px solid #ffffff20;backdrop-filter:blur(12px)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:15px 0}.brand{font-weight:1000;letter-spacing:-1px;color:var(--yellow);font-size:1.35rem}.brand span{color:var(--pink)}
+nav{display:flex;gap:8px;flex-wrap:wrap}nav button,.tab{background:transparent;border:0;color:var(--muted);padding:9px 12px;border-radius:12px;cursor:pointer;font-weight:700}nav button.active,nav button:hover,.tab.active{background:#ffffff18;color:white}
+.hero{margin:28px auto 22px;padding:clamp(24px,5vw,58px);border-radius:26px;background:radial-gradient(circle at 85% 15%,#ff4fa355,transparent 30%),linear-gradient(125deg,#5124a1,#211337 65%);border:1px solid #ffffff24;overflow:hidden}
+.eyebrow{color:var(--yellow);font-weight:900;letter-spacing:2px;text-transform:uppercase;font-size:.78rem}.hero h1{font-size:clamp(2.6rem,8vw,5.6rem);line-height:.94;letter-spacing:-.06em;margin:14px 0}.hero h1 span{color:var(--yellow)}.hero p{max-width:570px;color:#eee4ff;font-size:1.08rem}
+.btn{border:0;border-radius:12px;padding:12px 18px;background:var(--yellow);color:#1c1230;font-weight:900;cursor:pointer}.btn:hover{transform:translateY(-1px);filter:brightness(1.05)}.btn.secondary{background:#ffffff18;color:white;border:1px solid #ffffff35}.btn.pink{background:var(--pink);color:#210d20}
+.section{padding:18px 0 30px}.section-head{display:flex;align-items:end;justify-content:space-between;gap:14px;flex-wrap:wrap}.section h2{font-size:clamp(1.7rem,4vw,2.5rem);line-height:1.1;margin:0 0 8px}.muted{color:var(--muted)}.tabs{display:flex;gap:6px;background:#ffffff0d;padding:5px;border-radius:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:18px}.card{background:var(--panel);border:1px solid #ffffff1c;border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:10px}.art{height:145px;border-radius:14px;display:grid;place-items:center;font-size:4rem;background:linear-gradient(135deg,#6d35d4,#e83f91)}.art.alt{background:linear-gradient(135deg,#087f95,#5232a2)}.art.gold{background:linear-gradient(135deg,#d28a15,#9b287e)}.card h3{margin:0;font-size:1.12rem}.card p{margin:0;color:var(--muted);font-size:.92rem}.vote-row{display:flex;justify-content:space-between;align-items:center;margin-top:auto;gap:8px}.count{color:var(--yellow);font-weight:900}.card .btn{width:100%}
+.notice{background:#2b1c3f;border:1px solid #ffffff20;padding:14px 16px;border-radius:14px;color:var(--muted);margin:16px 0}.notice strong{color:white}
+.page{display:none}.page.active{display:block}.leader-list{display:grid;gap:10px;margin-top:18px}.leader{display:flex;align-items:center;gap:14px;background:var(--panel);padding:14px;border-radius:14px}.rank{font-weight:1000;color:var(--yellow);font-size:1.2rem;width:32px}.leader .grow{flex:1}.bar{height:7px;background:#ffffff20;border-radius:9px;margin-top:7px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--pink),var(--yellow))}
+footer{border-top:1px solid #ffffff20;padding:26px 0;color:var(--muted);font-size:.9rem;margin-top:35px}
+dialog{background:#241638;color:white;border:1px solid #ffffff35;border-radius:20px;padding:24px;width:min(460px,92vw)}dialog::backdrop{background:#090511cc}.field{display:grid;gap:6px;margin:13px 0}.field input,.field select{width:100%;padding:12px;border-radius:10px;border:1px solid #ffffff35;background:#160d27;color:white}.field small{color:var(--muted)}.dialog-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#fff;color:#1c1230;padding:12px 18px;border-radius:12px;font-weight:800;display:none;z-index:10;box-shadow:0 8px 30px #0008}
+@media(max-width:600px){.nav{align-items:flex-start;flex-direction:column}nav{width:100%;overflow:auto;flex-wrap:nowrap}nav button{white-space:nowrap}.hero{margin-top:18px}.section-head{align-items:flex-start}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav"><a class="brand" href="#" onclick="showPage('home')">😂 MEME <span>AWARDS</span></a>
+<nav><button class="active" data-page="home" onclick="showPage('home')">Home</button><button data-page="nominees" onclick="showPage('nominees')">Nominees</button><button data-page="leaderboard" onclick="showPage('leaderboard')">Leaderboard</button><button data-page="winners" onclick="showPage('winners')">Winners</button><button data-page="admin" onclick="showPage('admin')">Admin</button></nav></div></header>
+<main class="wrap">
+<section id="home" class="page active">
+<div class="hero"><div class="eyebrow">🇿🇲 Zambia's internet culture celebration</div><h1>WHO GETS<br>THE <span>CROWN?</span></h1><p>Celebrating Zambia's funniest memes and most entertaining meme creators. Explore the nominees and make your voice count.</p><button class="btn" onclick="showPage('nominees')">EXPLORE NOMINEES →</button></div>
+<div class="grid">
+<div class="card"><div class="art">😂</div><h3>Meme of the Year</h3><p>Which meme had Zambia laughing all year?</p><button class="btn pink" onclick="showPage('nominees','memes')">View meme nominees</button></div>
+<div class="card"><div class="art alt">🎭</div><h3>Meme Creator of the Year</h3><p>Celebrate the creators behind the laughs.</p><button class="btn" onclick="showPage('nominees','creators')">View creator nominees</button></div>
+</div>
+<div class="section"><div class="eyebrow">Nine award categories</div><h2>More ways to celebrate Zambia's meme scene</h2><div class="grid" id="homeCategoryGrid"></div></div>
+<div class="notice"><strong>Voting rule:</strong> The planned rule is one vote per verified person in each category. This preview does not yet verify identity or securely record votes.</div>
+</section>
+<section id="nominees" class="page section">
+<div class="section-head"><div><div class="eyebrow">Your vote matters</div><h2>Meet the nominees</h2><div class="muted">Choose a category and discover the contenders.</div></div><div class="tabs" id="categoryTabs" aria-label="Award categories"></div></div>
+<div class="notice">Nominee cards below are sample content. Replace them with the official nominees before launch. Each category is intended to allow one vote per verified person.</div><div id="nomineeGrid" class="grid"></div>
+</section>
+<section id="leaderboard" class="page section"><div class="eyebrow">The race is on</div><h2>Leaderboard 🏆</h2><p class="muted">Sample rankings for the website preview.</p><div id="leaderList" class="leader-list"></div></section>
+<section id="winners" class="page section"><div class="eyebrow">The big reveal</div><h2>And the winners are…</h2><div class="card" style="margin-top:18px"><div class="art gold">🏆</div><h3>Winners will be announced here</h3><p>Once the official voting period closes and results are verified, this page can reveal the winners.</p></div></section>
+<section id="admin" class="page section">
+<div class="eyebrow">Organizer tools</div><h2>Admin dashboard ⚙️</h2>
+<div class="notice"><strong>Demo dashboard:</strong> Changes are saved only in this browser. Before public launch, connect secure administrator accounts and a server database. Do not use this preview to run a real election or awards vote.</div>
+<div class="grid">
+<div class="card"><h3>Competition controls</h3><p id="votingStatus">Voting status: OPEN (demo)</p><button class="btn pink" id="toggleVoting" onclick="toggleVoting()">Close voting</button></div>
+<div class="card"><h3>Vote summary</h3><p id="adminTotal">0 demo votes recorded</p><p class="muted">Counts on this browser only.</p></div>
+</div>
+<div class="card" style="margin-top:18px">
+<h3 id="formTitle">Add a nominee</h3>
+<div class="field"><label for="newCategory">Category</label><select id="newCategory" class="fieldInput"></select></div>
+<div class="field"><label for="newName">Nominee name</label><input id="newName" type="text" placeholder="Enter nominee or creator name"></div>
+<div class="field"><label for="newDesc">Description</label><input id="newDesc" type="text" placeholder="Short nominee description"></div>
+<div class="field"><label for="newEmoji">Emoji (temporary image placeholder)</label><input id="newEmoji" type="text" maxlength="8" placeholder="😂"></div>
+<button class="btn" id="saveNominee" onclick="saveNominee()">Add nominee</button> <button class="btn secondary" onclick="cancelEdit()">Clear</button>
+</div>
+<h3 style="margin-top:24px">Manage nominees</h3><div id="adminNominees" class="grid"></div>
+</section>
+</main>
+<footer><div class="wrap">© 2026 MEME AWARDS Zambia · Made for the laughs 🇿🇲<br><small>Unofficial concept preview. Nominees and votes shown here are demonstrations only.</small></div></footer>
+<dialog id="verifyDialog"><form method="dialog" id="verifyForm"><div class="eyebrow">Voting access</div><h2>Verify before voting</h2><p class="muted">The live website should verify each voter using a secure, approved method. This preview cannot send OTPs or confirm a person's identity.</p><div class="field"><label for="phone">Zambian mobile number</label><input id="phone" type="tel" placeholder="+260 97 123 4567" autocomplete="tel"><small>Demo only — no SMS will be sent and no vote will be submitted.</small></div><div class="dialog-actions"><button class="btn secondary" value="cancel">Cancel</button><button class="btn" id="demoContinue" type="button">Continue demo</button></div></form></dialog>
+<div class="toast" id="toast"></div>
+<script>
+const categories=[
+{id:'memes',label:'Meme of the Year',icon:'😂'},
+{id:'creators',label:'Meme Creator of the Year',icon:'🎭'},
+{id:'reactor',label:'Reactor of the Year',icon:'😲'},
+{id:'female_memer',label:'Female Memer of the Year',icon:'👑'},
+{id:'male_memer',label:'Male Memer of the Year',icon:'🏆'},
+{id:'upcoming_female',label:'Best Upcoming Female Memer',icon:'🌟'},
+{id:'upcoming_male',label:'Best Upcoming Male Memer',icon:'🚀'},
+{id:'motivational_quotes',label:'Best Motivational Quotes of the Year',icon:'💬'},
+{id:'dark_humor',label:'Best Dark Humor Memes of the Year',icon:'🖤'}
+];
+const categoryLabel=id=>categories.find(c=>c.id===id)?.label||id;
+const nominees=[
+{id:'m1',category:'memes',name:'The Monday Mood',desc:'A relatable everyday-life meme.',emoji:'😭',tone:''},
+{id:'m2',category:'memes',name:'When Salary Drops',desc:'The moment everyone understands.',emoji:'💸',tone:'alt'},
+{id:'m3',category:'memes',name:'The Plot Twist',desc:'Unexpected reaction of the year.',emoji:'💀',tone:'gold'},
+{id:'c1',category:'creators',name:'Creator Nominee 01',desc:'Comedy, skits and original memes.',emoji:'🎭',tone:''},
+{id:'c2',category:'creators',name:'Creator Nominee 02',desc:'A fresh voice in meme culture.',emoji:'🔥',tone:'alt'},
+{id:'c3',category:'creators',name:'Creator Nominee 03',desc:'Always bringing the laughs.',emoji:'🤣',tone:'gold'}];
+let category='memes',pending=null,editingId=null,votingOpen=true;
+const defaultNominees=nominees.map(n=>({...n}));
+function loadNominees(){try{const saved=JSON.parse(localStorage.getItem('memeAwardsNominees')||'null');if(Array.isArray(saved))nominees.splice(0,nominees.length,...saved)}catch{}}
+function saveNominees(){localStorage.setItem('memeAwardsNominees',JSON.stringify(nominees))}
+loadNominees();
+function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.style.display='block';setTimeout(()=>t.style.display='none',2600)}
+function showPage(id,cat){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));if(cat)setCategory(cat);if(id==='nominees')renderNominees();if(id==='leaderboard')renderLeaderboard();if(id==='admin')renderAdmin();window.scrollTo({top:0,behavior:'smooth'})}
+function renderCategoryControls(){
+ const tabs=document.getElementById('categoryTabs');
+ tabs.innerHTML=categories.map(c=>`<button class="tab ${c.id===category?'active':''}" onclick="setCategory('${c.id}')">${c.icon} ${c.label}</button>`).join('');
+ const select=document.getElementById('newCategory');
+ select.innerHTML=categories.map(c=>`<option value="${c.id}">${c.label}</option>`).join('');
+}
+function setCategory(c){category=c;renderCategoryControls();renderNominees()}
+function getVotes(){try{return JSON.parse(localStorage.getItem('memeAwardsDemoVotes')||'{}')}catch{return {}}}
+function renderNominees(){const votes=getVotes();const list=nominees.filter(n=>n.category===category);document.getElementById('nomineeGrid').innerHTML=list.length?list.map(n=>`<article class="card"><div class="art ${n.tone}">${n.emoji}</div><h3>${n.name}</h3><p>${n.desc}</p><div class="vote-row"><span class="count">${votes[n.id]||0} demo votes</span></div><button class="btn" onclick="startVote('${n.id}')">VOTE FOR THIS NOMINEE</button></article>`).join(''):'<div class="notice">Nominees for '+categoryLabel(category)+' will be announced soon.</div>'}
+function startVote(id){if(!votingOpen){showToast('Voting is currently closed.');return}pending=id;document.getElementById('verifyDialog').showModal()}
+function renderAdmin(){
+ const votes=getVotes();const total=Object.values(votes).reduce((a,b)=>a+(Number(b)||0),0);
+ document.getElementById('adminTotal').textContent=total+' demo votes recorded';
+ document.getElementById('votingStatus').textContent='Voting status: '+(votingOpen?'OPEN':'CLOSED')+' (demo)';
+ document.getElementById('toggleVoting').textContent=votingOpen?'Close voting':'Open voting';
+ document.getElementById('adminNominees').innerHTML=nominees.map(n=>`<div class="card"><div class="art ${n.tone||''}">${n.emoji||'⭐'}</div><h3>${n.name}</h3><p>${categoryLabel(n.category)} · ${n.desc||''}</p><div class="vote-row"><span class="count">${votes[n.id]||0} demo votes</span></div><div class="vote-row"><button class="btn secondary" onclick="editNominee('${n.id}')">Edit</button><button class="btn pink" onclick="deleteNominee('${n.id}')">Remove</button></div></div>`).join('')||'<p class="muted">No nominees yet.</p>';
+}
+function saveNominee(){
+ const name=document.getElementById('newName').value.trim(),desc=document.getElementById('newDesc').value.trim(),emoji=document.getElementById('newEmoji').value.trim()||'😂',cat=document.getElementById('newCategory').value;
+ if(!name){showToast('Please enter a nominee name.');return}
+ if(editingId){const n=nominees.find(x=>x.id===editingId);if(n)Object.assign(n,{name,desc,emoji,category:cat})}
+ else nominees.push({id:'n'+Date.now(),category:cat,name,desc,emoji,tone:'alt'});
+ saveNominees();cancelEdit();renderAdmin();renderNominees();showToast('Nominee saved in this browser.');
+}
+function editNominee(id){const n=nominees.find(x=>x.id===id);if(!n)return;editingId=id;document.getElementById('formTitle').textContent='Edit nominee';document.getElementById('newName').value=n.name;document.getElementById('newDesc').value=n.desc;document.getElementById('newEmoji').value=n.emoji;document.getElementById('newCategory').value=n.category;document.getElementById('saveNominee').textContent='Save changes';document.getElementById('newName').scrollIntoView({behavior:'smooth',block:'center'})}
+function cancelEdit(){editingId=null;document.getElementById('formTitle').textContent='Add a nominee';document.getElementById('newName').value='';document.getElementById('newDesc').value='';document.getElementById('newEmoji').value='';document.getElementById('saveNominee').textContent='Add nominee'}
+function deleteNominee(id){if(!confirm('Remove this nominee from the demo?'))return;const i=nominees.findIndex(n=>n.id===id);if(i>=0)nominees.splice(i,1);saveNominees();renderAdmin();renderNominees();showToast('Nominee removed from this browser.')}
+function toggleVoting(){votingOpen=!votingOpen;renderAdmin();showToast('Demo voting '+(votingOpen?'opened':'closed')+'.')}
+document.getElementById('demoContinue').addEventListener('click',()=>{const phone=document.getElementById('phone').value.trim();if(!phone){showToast('Enter a mobile number to continue the demo.');return}const nominee=nominees.find(n=>n.id===pending);const key='memeAwardsDemoVoted_'+(nominee?.category||'unknown');if(localStorage.getItem(key)){document.getElementById('verifyDialog').close();showToast('This browser has already used its demo vote in this category.');return}const votes=getVotes();votes[pending]=(votes[pending]||0)+1;localStorage.setItem('memeAwardsDemoVotes',JSON.stringify(votes));localStorage.setItem(key,'yes');document.getElementById('verifyDialog').close();renderNominees();showToast('Demo vote recorded on this device only.')});
+function renderLeaderboard(){const v=getVotes();const ranked=[...nominees].sort((a,b)=>(v[b.id]||0)-(v[a.id]||0));const max=Math.max(1,...ranked.map(n=>v[n.id]||0));document.getElementById('leaderList').innerHTML=ranked.map((n,i)=>`<div class="leader"><div class="rank">#${i+1}</div><div class="grow"><strong>${n.emoji} ${n.name}</strong><div class="bar"><i style="width:${(v[n.id]||0)/max*100}%"></i></div></div><strong class="count">${v[n.id]||0}</strong></div>`).join('')}
+document.getElementById('homeCategoryGrid').innerHTML=categories.map(c=>`<div class="card"><div class="art">${c.icon}</div><h3>${c.label}</h3><p>Explore nominees and cast your category vote.</p><button class="btn secondary" onclick="showPage('nominees','${c.id}')">View nominees</button></div>`).join('');
+renderCategoryControls();renderNominees();
+</script>
+</body></html>
