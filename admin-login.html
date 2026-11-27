@@ -1,0 +1,62 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080808">
+<title>Admin Login | MEMES AWARDS ZAMBIA</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at top,#382713,#080808 65%);color:#fff8e9;font-family:Arial,sans-serif;display:grid;place-items:center;padding:20px}
+.login{width:100%;max-width:430px;background:#14120e;border:1px solid #a77d37;border-radius:12px;padding:35px 25px;box-shadow:0 15px 50px #000}
+.logo{text-align:center;color:#f3d68c;font-size:30px}
+h1{text-align:center;font-size:23px;margin:12px 0 5px}
+.subtitle{text-align:center;color:#aaa08f;font-size:13px;margin-bottom:30px}
+label{display:block;color:#d6ad55;font-size:13px;margin:17px 0 7px}
+input{width:100%;padding:14px;background:#090909;color:white;border:1px solid #66502c;border-radius:5px;font-size:15px}
+button{width:100%;padding:14px;margin-top:23px;background:linear-gradient(135deg,#f3d68c,#b98734);color:#100d07;border:0;border-radius:5px;font-weight:bold;font-size:14px;cursor:pointer}
+.security{text-align:center;color:#b9ad98;font-size:12px;margin-top:24px;line-height:1.7}
+.gold{color:#f3d68c}
+.back{text-align:center;margin-top:25px}
+a{color:#f3d68c;text-decoration:none;font-size:13px}
+.notice{background:#282013;border:1px solid #70542b;padding:12px;border-radius:5px;color:#e7d3a8;font-size:12px;line-height:1.5;margin-top:20px}
+</style>
+</head>
+<body>
+<div class="login">
+<div class="logo">✦</div>
+<h1 class="gold">ADMIN LOGIN</h1>
+<div class="subtitle">MEMES AWARDS ZAMBIA</div>
+
+<form id="loginForm">
+<label for="email">Administrator Email</label>
+<input id="email" type="email" placeholder="Enter your admin email" autocomplete="username" required>
+
+<label for="password">Password</label>
+<input id="password" type="password" placeholder="Enter your password" autocomplete="current-password" required>
+
+<button type="submit">SECURE SIGN IN</button>
+</form>
+
+<div class="notice">
+<strong>SECURITY NOTICE</strong><br>
+Access is reserved for authorised administrators. SMS two-step verification will be enabled when the secure authentication service is connected.
+</div>
+
+<div class="security">
+✦ PRIVATE ADMINISTRATOR ACCESS ✦<br>
+Maximum 3 authorised administrators<br>
+<span class="gold">MEMES AWARDS ZAMBIA © 2026</span>
+</div>
+<div class="back"><a href="index.html">← Back to homepage</a></div>
+</div>
+
+<script>
+document.getElementById("loginForm").addEventListener("submit",function(event){
+ event.preventDefault();
+ alert("The login design is ready. Secure authentication has not been connected yet. No password was sent or stored.");
+});
+</script>
+</body>
+</html>
