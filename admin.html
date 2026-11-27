@@ -1,0 +1,113 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin Dashboard | MEMES AWARDS ZAMBIA</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#090909;color:#fff8e9;font-family:Arial,sans-serif}
+header{padding:20px;border-bottom:1px solid #bd9348;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.brand{font-weight:900;color:#f3d68c;letter-spacing:1px}
+header a{color:#f3d68c;text-decoration:none;font-size:13px}
+.layout{display:flex;min-height:90vh}
+aside{width:220px;background:#111;border-right:1px solid #332717;padding:25px 15px}
+aside h3{color:#d6ad55;font-size:12px;letter-spacing:2px}
+aside a{display:block;padding:13px 10px;color:#ddd4c4;text-decoration:none;border-radius:5px;font-size:14px}
+aside a:hover{background:#302413;color:#f3d68c}
+main{flex:1;padding:30px;max-width:1100px}
+.gold{color:#f3d68c}
+.muted{color:#aaa08f}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin:25px 0}
+.card{background:#17140e;border:1px solid #594321;padding:22px;border-radius:8px}
+.card small{color:#c4a15b}
+.card strong{display:block;font-size:29px;margin-top:10px;color:#f3d68c}
+.panel{background:#15130e;border:1px solid #594321;border-radius:8px;padding:22px;margin:20px 0}
+button{background:linear-gradient(135deg,#f3d68c,#b98734);border:0;padding:12px 17px;border-radius:4px;font-weight:bold;cursor:pointer}
+input,select{background:#090909;color:white;border:1px solid #72562b;padding:12px;border-radius:4px;width:100%;margin:8px 0 15px}
+label{color:#d6ad55;font-size:13px}
+.status{color:#d6ad55;border:1px solid #72562b;padding:5px 10px;border-radius:20px;font-size:12px}
+footer{padding:20px;text-align:center;color:#8f8678;font-size:12px}
+@media(max-width:700px){.layout{display:block}aside{width:100%;display:flex;overflow-x:auto;gap:5px;padding:10px}aside h3{display:none}aside a{white-space:nowrap;font-size:12px}.cards{grid-template-columns:1fr 1fr}main{padding:18px}}
+@media(max-width:420px){.cards{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+<div class="brand">✦ MEMES AWARDS ZAMBIA<br><small>ADMINISTRATION PANEL</small></div>
+<a href="index.html">VIEW WEBSITE ↗</a>
+</header>
+<div class="layout">
+<aside>
+<h3>CONTROL CENTRE</h3>
+<a href="#overview">Dashboard</a>
+<a href="#nominees">Nominees</a>
+<a href="#categories">Categories</a>
+<a href="#voting">Voting Control</a>
+<a href="#results">Results</a>
+<a href="#admins">Admin Accounts</a>
+<a href="#activity">Activity Log</a>
+</aside>
+<main>
+<section id="overview">
+<p class="gold">WELCOME, ADMINISTRATOR</p>
+<h1>Dashboard Overview</h1>
+<p class="muted">Manage MEMES AWARDS ZAMBIA from one place.</p>
+<div class="cards">
+<div class="card"><small>AWARD CATEGORIES</small><strong>9</strong></div>
+<div class="card"><small>NOMINEE SLOTS</small><strong>180</strong></div>
+<div class="card"><small>VOTING STATUS</small><strong style="font-size:19px">Not Started</strong></div>
+</div>
+</section>
+<section class="panel" id="nominees">
+<h2 class="gold">Nominee Management</h2>
+<p class="muted">Add and manage nominee information. This is a design preview; saving nominees will require a secure backend.</p>
+<label>Nominee Name</label>
+<input type="text" placeholder="Enter nominee name">
+<label>Award Category</label>
+<select>
+<option>Select a category</option>
+<option>Meme of the Year</option>
+<option>Meme Creator of the Year</option>
+<option>Reactor of the Year</option>
+<option>Female Memer of the Year</option>
+<option>Male Memer of the Year</option>
+<option>Best Upcoming Female Memer</option>
+<option>Best Upcoming Male Memer</option>
+<option>Best Motivational Quotes of the Year</option>
+<option>Best Dark Humor Memes of the Year</option>
+</select>
+<label>Biography</label>
+<input type="text" placeholder="Enter nominee biography">
+<button type="button" onclick="alert('Nominee saving will be enabled when the secure admin backend is connected.')">ADD NOMINEE</button>
+</section>
+<section class="panel" id="categories">
+<h2 class="gold">Category Management</h2>
+<p>9 award categories planned, with 20 nominee slots each.</p>
+<span class="status">180 NOMINEE SLOTS</span>
+</section>
+<section class="panel" id="voting">
+<h2 class="gold">Voting Control</h2>
+<p class="muted">Voting is currently not connected.</p>
+<span class="status">VOTING NOT STARTED</span>
+<p>Voting controls will be connected to the secure voting backend before launch.</p>
+</section>
+<section class="panel" id="results">
+<h2 class="gold">Results</h2>
+<p class="muted">Results will appear here after voting closes and the votes are verified.</p>
+</section>
+<section class="panel" id="admins">
+<h2 class="gold">Admin Accounts</h2>
+<p>Maximum of three authorised administrators.</p>
+<span class="status">SECURE LOGIN TO BE CONFIGURED</span>
+</section>
+<section class="panel" id="activity">
+<h2 class="gold">Activity & Security Log</h2>
+<p class="muted">Administrator actions and security events will be recorded after backend integration.</p>
+</section>
+</main>
+</div>
+<footer>MEMES AWARDS ZAMBIA © 2026 | ADMINISTRATION</footer>
+</body>
+</html>
