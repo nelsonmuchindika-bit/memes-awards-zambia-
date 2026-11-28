@@ -53,10 +53,42 @@ Maximum 3 authorised administrators<br>
 </div>
 
 <script>
-document.getElementById("loginForm").addEventListener("submit",function(event){
- event.preventDefault();
- alert("The login design is ready. Secure authentication has not been connected yet. No password was sent or stored.");
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
+import {
+  getAuth,
+  signInWithEmailAndPassword
+} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyC3USa4yG3l_S_qGsMHL3mNjTP-mCniZb8",
+  authDomain: "meme-awards-zambia.firebaseapp.com",
+  projectId: "meme-awards-zambia",
+  storageBucket: "meme-awards-zambia.firebasestorage.app",
+  messagingSenderId: "904486645206",
+  appId: "1:904486645206:web:cfee09469d3ef957890877",
+  measurementId: "G-1EWJSQQM2B"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+
+document.getElementById("loginForm").addEventListener("submit", async (event) => {
+  event.preventDefault();
+
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+
+  try {
+    await signInWithEmailAndPassword(auth, email, password);
+    alert("Sign-in successful! Admin permissions still need to be configured.");
+  } catch (error) {
+    alert("Sign-in failed: " + error.message);
+  }
 });
+</script>
+
 </script>
 </body>
 </html>
