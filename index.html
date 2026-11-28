@@ -157,5 +157,75 @@ awardCategories.forEach((category, index) => {
 <section class="content about" id="about"><div><div class="eyebrow">About the platform</div><h2>Celebrating the culture behind the <span class="gold">comedy.</span></h2><p>MEMES AWARDS ZAMBIA is a celebration of Zambian meme creators, reactors and digital entertainers. Our aim is to recognise originality, consistency, humour and the positive impact of online creativity.</p><p>Official nominees, voting dates and voting instructions will be announced here when confirmed.</p></div><div class="seal"><div>✦</div><b>MEMES AWARDS ZAMBIA</b><p>Celebrating Zambia's digital voices</p></div></section>
 </main>
 <footer id="contact"><b>MEMES AWARDS ZAMBIA</b><p>Celebrating Zambia's finest meme and digital creators.</p><p>© 2026 MEMES AWARDS ZAMBIA. All rights reserved.</p></footer>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-app.js";
+import {
+  getFirestore,
+  collection,
+  getDocs,
+  query,
+  where
+} from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyC3USa4yG3l_S_qGsMHL3mNjTP-mCniZb8",
+  authDomain: "meme-awards-zambia.firebaseapp.com",
+  projectId: "meme-awards-zambia",
+  storageBucket: "meme-awards-zambia.firebasestorage.app",
+  messagingSenderId: "904486645206",
+  appId: "1:904486645206:web:cfee09469d3ef957890877",
+  measurementId: "G-1EWJSQQM2B"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+async function loadCategories() {
+  const container = document.getElementById("firebase-categories");
+
+  try {
+    const categoriesQuery = query(
+      collection(db, "categories"),
+      where("active", "==", true)
+    );
+
+    const snapshot = await getDocs(categoriesQuery);
+
+    container.innerHTML = "";
+
+    if (snapshot.empty) {
+      container.textContent = "No active categories available yet.";
+      return;
+    }
+
+    snapshot.forEach((categoryDoc, index) => {
+      const category = categoryDoc.data();
+
+      const card = document.createElement("article");
+      card.className = "item";
+
+      const number = document.createElement("small");
+      number.textContent = "CATEGORY " + String(index + 1).padStart(2, "0");
+
+      const title = document.createElement("h3");
+      title.textContent = category.name;
+
+      const description = document.createElement("p");
+      description.textContent = "Celebrating Zambian digital creativity.";
+
+      card.append(number, title, description);
+      container.appendChild(card);
+    });
+
+  } catch (error) {
+    console.error("Firebase category error:", error);
+    container.textContent = "Unable to load categories. Please try again later.";
+  }
+}
+
+loadCategories();
+</script>
+  
 </body>
 </html>
