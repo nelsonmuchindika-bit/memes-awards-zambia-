@@ -1,0 +1,14 @@
+
+{
+  "hosting": {
+    "public": ".",
+    "ignore": [
+      "firebase.json",
+      ".firebaserc",
+      ".github/**",
+      "README.txt",
+      "**/node_modules/**"
+    ],
+    "cleanUrls": true
+  }
+}
