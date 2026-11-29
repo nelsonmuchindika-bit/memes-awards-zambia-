@@ -186,7 +186,7 @@ async function loadCategories() {
 
   try {
     const categoriesQuery = query(
-      collection(db, "categories"),
+      collection(db, "Categories"),
       where("active", "==", true)
     );
 
