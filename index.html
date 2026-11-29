@@ -234,6 +234,46 @@ async function loadCategories() {
 }
 
 loadCategories();
+  async function loadNominees() {
+  const container = document.getElementById("firebase-nominees");
+
+  try {
+    const nomineesQuery = query(
+      collection(db, "nominees"),
+      where("active", "==", true)
+    );
+
+    const snapshot = await getDocs(nomineesQuery);
+    container.innerHTML = "";
+
+    if (snapshot.empty) {
+      container.textContent = "No nominees announced yet.";
+      return;
+    }
+
+    snapshot.forEach((nomineeDoc) => {
+      const nominee = nomineeDoc.data();
+
+      const card = document.createElement("article");
+      card.className = "item";
+
+      const title = document.createElement("h3");
+      title.textContent = nominee.name;
+
+      const category = document.createElement("p");
+      category.textContent = "Category: " + nominee.categoryId;
+
+      card.append(title, category);
+      container.appendChild(card);
+    });
+
+  } catch (error) {
+    console.error("Firebase nominee error:", error);
+    container.textContent = "Unable to load nominees.";
+  }
+}
+
+loadNominees();
 </script>
   
 </body>
