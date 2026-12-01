@@ -93,51 +93,7 @@ footer{text-align:center;border-top:1px solid #d6ad5544;padding:28px 20px;color:
   <div id="extra-nominee-categories"></div>
 </section>
 
-<script>
-const awardCategories = [
-  "Meme Creator of the Year",
-  "Reactor of the Year",
-  "Female Memer of the Year",
-  "Male Memer of the Year",
-  "Best Upcoming Female Memer",
-  "Best Upcoming Male Memer",
-  "Best Motivational Quotes of the Year",
-  "Best Dark Humor Memes of the Year"
-];
 
-const container = document.getElementById("extra-nominee-categories");
-
-awardCategories.forEach((category, index) => {
-  const section = document.createElement("div");
-  section.style.marginBottom = "55px";
-
-  const heading = document.createElement("div");
-  heading.className = "heading";
-  heading.innerHTML =
-    '<div class="eyebrow">Category ' +
-    String(index + 2).padStart(2, "0") +
-    '</div><h2>' + category + '</h2>' +
-    '<p>Meet the 20 nominees in this category.</p>';
-
-  const grid = document.createElement("div");
-  grid.className = "grid";
-
-  for (let i = 1; i <= 20; i++) {
-    const card = document.createElement("article");
-    card.className = "item";
-    card.innerHTML =
-      '<div style="height:110px;background:#252017;border:1px dashed #d6ad55;display:grid;place-items:center;color:#d6ad55;font-size:35px;">✦</div>' +
-      '<h3>Nominee ' + String(i).padStart(2, "0") + '</h3>' +
-      '<p>Biography coming soon.</p>' +
-      '<p class="gold">Profile coming soon</p>';
-    grid.appendChild(card);
-  }
-
-  section.appendChild(heading);
-  section.appendChild(grid);
-  container.appendChild(section);
-});
-</script>
    <section class="banner"><div class="eyebrow">Zambian creativity deserves the spotlight</div><h2>Every laugh has a creator.</h2><p>Join us in celebrating the people behind the memes, reactions and moments that bring our online community together.</p><a class="btn" href="#categories">DISCOVER THE CATEGORIES</a></section>
 <section class="content about" id="about"><div><div class="eyebrow">About the platform</div><h2>Celebrating the culture behind the <span class="gold">comedy.</span></h2><p>MEMES AWARDS ZAMBIA is a celebration of Zambian meme creators, reactors and digital entertainers. Our aim is to recognise originality, consistency, humour and the positive impact of online creativity.</p><p>Official nominees, voting dates and voting instructions will be announced here when confirmed.</p></div><div class="seal"><div>✦</div><b>MEMES AWARDS ZAMBIA</b><p>Celebrating Zambia's digital voices</p></div></section>
 </main>
